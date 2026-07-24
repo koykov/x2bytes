@@ -3,6 +3,7 @@ package x2bytes
 import (
 	"bytes"
 	"testing"
+	"time"
 )
 
 type stage struct {
@@ -20,8 +21,13 @@ func TestToBytes(t *testing.T) {
 		p, s, eps         = []byte("foobar"), "foobar", []byte("foobar")
 		b, i, u, f32, f64 = true, 127, uint(127), float32(3.141592), 3.141592
 		i8, i16, i32, i64 = int8(127), int16(127), int32(127), int64(127)
+		tm                = time.Unix(0, 1784922220966634105)
+		d                 = 2*time.Hour + 37*time.Minute + 4*time.Second + 208*time.Millisecond + 748*time.Microsecond + 340*time.Nanosecond
+
 		u8, u16, u32, u64 = uint8(127), uint16(127), uint32(127), uint64(127)
 		eb, eiu, ef       = []byte("true"), []byte("127"), []byte("3.141592")
+		et                = []byte("2026-07-24T22:43:40+03:00")
+		ed                = []byte("2h37m4.20874834s")
 	)
 	stages := []stage{
 		{name: "bytes", val: p, dst: eps},
@@ -54,6 +60,10 @@ func TestToBytes(t *testing.T) {
 		{name: "*float32", val: &f32, dst: ef},
 		{name: "float64", val: f64, dst: ef},
 		{name: "*float64", val: &f64, dst: ef},
+		{name: "time.Time", val: tm, dst: et},
+		{name: "*time.Time", val: &tm, dst: et},
+		{name: "time.Duration", val: d, dst: ed},
+		{name: "*time.Duration", val: &d, dst: ed},
 	}
 	x2b := func(t *testing.T, st *stage, buf []byte) {
 		if buf, err = ToBytes(buf[:0], st.val, st.args...); err != nil {
@@ -79,8 +89,13 @@ func BenchmarkToBytes(b *testing.B) {
 		p, s, eps          = []byte("foobar"), "foobar", []byte("foobar")
 		bl, i, u, f32, f64 = true, 127, uint(127), float32(3.141592), 3.141592
 		i8, i16, i32, i64  = int8(127), int16(127), int32(127), int64(127)
-		u8, u16, u32, u64  = uint8(127), uint16(127), uint32(127), uint64(127)
-		eb, eiu, ef        = []byte("true"), []byte("127"), []byte("3.141592")
+		tm                 = time.Unix(0, 1784922220966634105)
+		d                  = 2*time.Hour + 37*time.Minute + 4*time.Second + 208*time.Millisecond + 748*time.Microsecond + 340*time.Nanosecond
+
+		u8, u16, u32, u64 = uint8(127), uint16(127), uint32(127), uint64(127)
+		eb, eiu, ef       = []byte("true"), []byte("127"), []byte("3.141592")
+		et                = []byte("2026-07-24T22:43:40+03:00")
+		ed                = []byte("2h37m4.20874834s")
 	)
 	stages := []stage{
 		{name: "bytes", val: p, dst: eps},
@@ -113,6 +128,10 @@ func BenchmarkToBytes(b *testing.B) {
 		{name: "*float32", val: &f32, dst: ef},
 		{name: "float64", val: f64, dst: ef},
 		{name: "*float64", val: &f64, dst: ef},
+		{name: "time.Time", val: tm, dst: et},
+		{name: "*time.Time", val: &tm, dst: et},
+		{name: "time.Duration", val: d, dst: ed},
+		{name: "*time.Duration", val: &d, dst: ed},
 	}
 	x2b := func(b *testing.B, st *stage, buf []byte) {
 		b.ReportAllocs()

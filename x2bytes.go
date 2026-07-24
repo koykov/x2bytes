@@ -19,6 +19,8 @@ func init() {
 	RegisterToBytesFn(IntToBytes)
 	RegisterToBytesFn(UintToBytes)
 	RegisterToBytesFn(FloatToBytes)
+	RegisterToBytesFn(TimeToBytes)
+	RegisterToBytesFn(DurationToBytes)
 }
 
 // RegisterToBytesFn registers new conversion function.
