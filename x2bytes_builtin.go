@@ -4,6 +4,7 @@ package x2bytes
 
 import (
 	"strconv"
+	"unicode/utf8"
 )
 
 // BytesToBytes converts from byte array.
@@ -136,5 +137,22 @@ func FloatToBytes(dst []byte, val any, _ ...any) ([]byte, error) {
 	}
 
 	dst = strconv.AppendFloat(dst, f, 'f', -1, 64)
+	return dst, nil
+}
+
+func RunesToBytes(dst []byte, val any, _ ...any) ([]byte, error) {
+	var r []rune
+	switch x := val.(type) {
+	case []rune:
+		r = x
+	case *[]rune:
+		r = *x
+	default:
+		return dst, ErrUnknownType
+	}
+
+	for i := 0; i < len(r); i++ {
+		dst = utf8.AppendRune(dst, r[i])
+	}
 	return dst, nil
 }
