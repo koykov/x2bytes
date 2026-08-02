@@ -34,6 +34,8 @@ func ToBytes(dst []byte, val any, args ...any) ([]byte, error) {
 		return BytesToBytes(dst, val, args...)
 	case *string, string:
 		return StrToBytes(dst, val, args...)
+	case []rune, *[]rune:
+		return RunesToBytes(dst, val, args...)
 	case *bool, bool:
 		return BoolToBytes(dst, val, args...)
 	case int, *int, int8, *int8, int16, *int16, int32, *int32, int64, *int64:
